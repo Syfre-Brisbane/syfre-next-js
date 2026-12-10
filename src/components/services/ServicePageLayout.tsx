@@ -45,6 +45,7 @@ export default async function ServicePageLayout({ service, children }: ServicePa
           valueProposition={service.valueProposition}
           ctaText={service.ctaText}
           ctaHref={service.ctaHref}
+          secondaryCta={service.secondaryCta}
         />
         <ServiceExplainer
           heading={service.explainer.heading}

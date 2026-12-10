@@ -52,6 +52,11 @@ export interface ServicePageData {
   explainer: ServiceExplainer;
   ctaText: string;
   ctaHref: string;
+  // Optional second hero button, shown beside the primary CTA.
+  secondaryCta?: {
+    text: string;
+    href: string;
+  };
   differentiator: {
     heading: string;
     intro: string;

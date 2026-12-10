@@ -153,6 +153,10 @@ export const services: Record<string, ServicePageData> = {
     },
     ctaText: 'Book a GEO Strategy Call',
     ctaHref: '/contact',
+    secondaryCta: {
+      text: 'Get a free AI Visibility Snapshot',
+      href: '/geo',
+    },
     differentiator: {
       heading: 'Why most GEO efforts fall short',
       intro: 'The agencies offering GEO services today are SEO agencies that bolted on a new service line. They optimise for keywords. We optimise for how AI models actually think.',
@@ -253,7 +257,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         question: 'How do I know if my brand appears in AI search results?',
-        answer: 'We run an AI Visibility Audit where we query major AI platforms (ChatGPT, Gemini, Perplexity, Google AI Overviews) with your target topics and analyse whether your brand is mentioned, how it is described, and how you compare to competitors in AI-generated responses.',
+        answer: 'The quickest way is Syfre\'s free AI Visibility Snapshot at syfre.ai/geo. Enter your website and we email a report showing, platform by platform, whether ChatGPT, Gemini, Perplexity and Google AI name your business when a buyer asks about services like yours. For a full engagement we run an AI Visibility Audit, which queries the same platforms with your target topics and analyses whether your brand is mentioned, how it is described, and how you compare to competitors.',
       },
       {
         question: 'How long does GEO take to show results?',

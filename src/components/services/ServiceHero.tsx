@@ -7,9 +7,13 @@ interface ServiceHeroProps {
   valueProposition: string;
   ctaText: string;
   ctaHref: string;
+  secondaryCta?: {
+    text: string;
+    href: string;
+  };
 }
 
-export default function ServiceHero({ badge, h1, valueProposition, ctaText, ctaHref }: ServiceHeroProps) {
+export default function ServiceHero({ badge, h1, valueProposition, ctaText, ctaHref, secondaryCta }: ServiceHeroProps) {
   return (
     <section className="px-4 sm:px-6 pt-12 sm:pt-24 pb-16 sm:pb-20">
       <div className="max-w-5xl mx-auto">
@@ -33,12 +37,22 @@ export default function ServiceHero({ badge, h1, valueProposition, ctaText, ctaH
           </p>
 
           {/* CTA */}
-          <Link
-            href={ctaHref}
-            className="bg-green-400 text-black font-semibold text-lg px-8 py-3 rounded-full w-fit inline-flex items-center justify-center hover:bg-green-300 transition-colors"
-          >
-            {ctaText}
-          </Link>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <Link
+              href={ctaHref}
+              className="bg-green-400 text-black font-semibold text-lg px-8 py-3 rounded-full w-fit inline-flex items-center justify-center hover:bg-green-300 transition-colors"
+            >
+              {ctaText}
+            </Link>
+            {secondaryCta && (
+              <Link
+                href={secondaryCta.href}
+                className="border border-zinc-700 text-white font-semibold text-lg px-8 py-3 rounded-full w-fit inline-flex items-center justify-center hover:border-zinc-500 hover:bg-zinc-900 transition-colors"
+              >
+                {secondaryCta.text}
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>
