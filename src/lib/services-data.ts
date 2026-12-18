@@ -140,16 +140,16 @@ export const services: Record<string, ServicePageData> = {
   'generative-engine-optimisation': {
     slug: 'generative-engine-optimisation',
     title: 'Generative Engine Optimisation (GEO) Services Brisbane',
-    description: 'Get your brand cited by ChatGPT, Gemini, Perplexity, and AI Overviews. Brisbane-based GEO and AI search optimisation from an AI-native consultancy.',
+    description: 'Get your brand cited by ChatGPT, Gemini, Perplexity and AI Overviews. GEO, AI SEO and answer engine optimisation (AEO) from a Brisbane AI consultancy.',
     badge: 'AI Search Visibility',
     h1: {
       muted: 'Generative Engine Optimisation',
       highlight: '(GEO) Services Brisbane',
     },
-    valueProposition: 'AI search engines are replacing the click. When a potential customer asks ChatGPT, Gemini, or Perplexity about services like yours, does your brand get mentioned? Generative Engine Optimisation ensures your business appears in AI-generated answers, not just traditional search results. As an AI consultancy first, we understand how large language models reason, retrieve, and cite. That gives us an edge no traditional SEO agency can match.',
+    valueProposition: 'AI search engines are replacing the click. When a potential customer asks ChatGPT, Gemini, or Perplexity about services like yours, does your brand get mentioned? Generative Engine Optimisation, which you may also know as AI SEO, answer engine optimisation (AEO) or AI search optimisation, ensures your business appears in AI-generated answers, not just traditional search results. As an AI consultancy first, we understand how large language models reason, retrieve, and cite. That gives us an edge no traditional SEO agency can match.',
     explainer: {
       heading: 'What is Generative Engine Optimisation (GEO)?',
-      body: 'Generative Engine Optimisation (GEO) is the practice of optimising a brand\'s digital presence so that it is cited, recommended, and accurately represented in AI-generated answers. When someone asks ChatGPT, Google Gemini, Perplexity, or Google AI Overviews a question about your industry, GEO determines whether your brand appears in the response. Unlike traditional SEO, which optimises for search engine rankings, GEO optimises for how large language models retrieve, synthesise, and attribute information. This involves structured data, entity authority, content architecture, and brand signals that AI models use to decide which sources to cite. Research shows a 73% overlap between ChatGPT Search results and Bing rankings, and 61% of Google AI Overviews draw from page one organic results, meaning GEO and SEO are complementary strategies rather than competing ones.',
+      body: 'Generative Engine Optimisation (GEO) is the practice of optimising a brand\'s digital presence so that it is cited, recommended, and accurately represented in AI-generated answers. When someone asks ChatGPT, Google Gemini, Perplexity, or Google AI Overviews a question about your industry, GEO determines whether your brand appears in the response. The same work is also sold as AI SEO, answer engine optimisation (AEO), AI search optimisation and LLM optimisation; the names differ far more than the work does. Unlike traditional SEO, which optimises for search engine rankings, GEO optimises for how large language models retrieve, synthesise, and attribute information. This involves structured data, entity authority, content architecture, and brand signals that AI models use to decide which sources to cite. Research shows a 73% overlap between ChatGPT Search results and Bing rankings, and 61% of Google AI Overviews draw from page one organic results, meaning GEO and SEO are complementary strategies rather than competing ones.',
     },
     ctaText: 'Book a GEO Strategy Call',
     ctaHref: '/contact',
@@ -256,6 +256,26 @@ export const services: Record<string, ServicePageData> = {
         answer: 'SEO optimises for search engine rankings. GEO optimises for AI citations. The key difference is that AI models synthesise answers from entities, authority signals, and structured data rather than ranking web pages by keywords. However, there is a 73% overlap between traditional search rankings and AI search results, so the two strategies reinforce each other.',
       },
       {
+        question: 'Is GEO the same as AI SEO?',
+        answer: 'In practice, yes. AI SEO, generative engine optimisation (GEO), answer engine optimisation (AEO), AI search optimisation and LLM optimisation are different names for the same goal: getting your business named and cited when someone asks an AI assistant a question. AEO leans towards structuring direct answers and GEO towards being cited as a source, but a competent provider does both under whichever name you prefer.',
+      },
+      {
+        question: 'What is answer engine optimisation (AEO)?',
+        answer: 'Answer engine optimisation (AEO) is the practice of structuring your content so that an answer engine, such as ChatGPT, Perplexity, Google AI Overviews or a voice assistant, can lift a direct answer from it and credit you. It relies on clear question-and-answer formatting, concise definitions, tables and schema markup. Syfre delivers AEO as part of its GEO service rather than as a separate product.',
+      },
+      {
+        question: 'What is an AI visibility audit?',
+        answer: 'An AI visibility audit measures how often AI assistants name your business, and how they describe it, for the questions your buyers actually ask. Syfre runs those questions across ChatGPT, Gemini, Perplexity, Google AI Overviews and Copilot, then reports where you are named, where competitors are named instead, and which sources the answers draw on. It is the first step of every GEO engagement.',
+      },
+      {
+        question: 'How do I get my business recommended by ChatGPT?',
+        answer: 'ChatGPT recommends the businesses it can find on sources it trusts. That means three things: your own site has to be readable by AI crawlers and state plainly what you do and where; your business has to appear on the third-party lists, directories and articles the model draws on; and the details have to match everywhere. A GEO programme works through those three in that order.',
+      },
+      {
+        question: 'Do you offer AI SEO and AI search optimisation in Brisbane?',
+        answer: 'Yes. Syfre is a Brisbane-based AI consultancy and delivers AI SEO, AI search optimisation and AI visibility audits for businesses in Brisbane, across Queensland and around Australia. Local work focuses on the questions buyers ask with a place in them, such as who the best provider in Brisbane is, because AI assistants answer those from a different set of sources than national questions.',
+      },
+      {
         question: 'How do I know if my brand appears in AI search results?',
         answer: 'The quickest way is Syfre\'s free AI Visibility Snapshot at syfre.ai/geo. Enter your website and we email a report showing, platform by platform, whether ChatGPT, Gemini, Perplexity and Google AI name your business when a buyer asks about services like yours. For a full engagement we run an AI Visibility Audit, which queries the same platforms with your target topics and analyses whether your brand is mentioned, how it is described, and how you compare to competitors.',
       },
@@ -353,8 +373,41 @@ export const services: Record<string, ServicePageData> = {
         },
       ],
     },
+    terminology: {
+      heading: 'GEO, AI SEO, AEO: is it all the same thing?',
+      intro: 'Mostly, yes. The industry has not settled on one name, so the same work is sold under five or six of them. Here is what people usually mean by each, and what we do about it.',
+      leftLabel: 'What people mean by it',
+      rightLabel: 'What Syfre does',
+      rows: [
+        {
+          dimension: 'AI SEO',
+          left: 'The everyday name for getting found in AI tools. Mostly used by businesses that already invest in SEO and want to know what changes.',
+          right: 'We extend the SEO you already have, so the pages that rank are also the pages AI models quote, and we fix the ones they skip.',
+        },
+        {
+          dimension: 'Answer engine optimisation (AEO)',
+          left: 'Structuring content so an assistant can lift a direct answer from it. The term is older than ChatGPT and comes from voice search and featured snippets.',
+          right: 'We rebuild your key pages around the questions buyers ask, with direct answers, tables, FAQs and the schema markup behind them.',
+        },
+        {
+          dimension: 'AI search optimisation',
+          left: 'Showing up in AI-powered search products: Google AI Overviews and AI Mode, ChatGPT Search, Perplexity and Microsoft Copilot.',
+          right: 'We check that each platform\'s crawler can read your site, then build the authority signals each one uses to choose its sources.',
+        },
+        {
+          dimension: 'AI visibility',
+          left: 'The result rather than the method: how often AI answers name your business, and what they say when they do.',
+          right: 'We measure it. An AI visibility audit shows how often you are named against competitors, by platform and by question, and we re-measure every month.',
+        },
+        {
+          dimension: 'LLM optimisation (LLMO)',
+          left: 'Shaping what a large language model knows and says about your brand, including what it picked up in training.',
+          right: 'We build consistent brand and entity signals across the web: profiles, directories and mentions on the sites the models trust.',
+        },
+      ],
+    },
     glossary: {
-      heading: 'GEO and AI search terms',
+      heading: 'GEO, AEO and AI search terms',
       intro: 'The vocabulary of generative engine optimisation, in plain English.',
       terms: [
         {
@@ -364,6 +417,22 @@ export const services: Record<string, ServicePageData> = {
         {
           term: 'Answer Engine Optimisation (AEO)',
           definition: 'Closely related to GEO; optimising content to be the direct answer an AI assistant or answer engine returns to a question.',
+        },
+        {
+          term: 'AI SEO',
+          definition: 'The common shorthand for GEO: search engine optimisation aimed at AI assistants and AI-written search results rather than a list of blue links.',
+        },
+        {
+          term: 'AI search optimisation',
+          definition: 'Optimising for AI-powered search products such as Google AI Overviews, AI Mode, ChatGPT Search, Perplexity and Copilot.',
+        },
+        {
+          term: 'AI visibility',
+          definition: 'How often, and how accurately, AI answers mention your business for the questions your buyers ask. It is what GEO sets out to improve.',
+        },
+        {
+          term: 'LLM optimisation (LLMO)',
+          definition: 'Another name for GEO that puts the emphasis on the large language model itself and what it has learned about your brand.',
         },
         {
           term: 'Large Language Model (LLM)',
@@ -393,8 +462,15 @@ export const services: Record<string, ServicePageData> = {
     },
     jsonLd: {
       serviceName: 'Generative Engine Optimisation (GEO)',
-      serviceDescription: 'AI search optimisation services to improve brand visibility in ChatGPT, Gemini, Perplexity, and Google AI Overviews.',
+      serviceDescription: 'Generative engine optimisation (GEO), AI SEO and answer engine optimisation (AEO) services that improve brand visibility in ChatGPT, Gemini, Perplexity, and Google AI Overviews.',
       serviceType: 'Generative Engine Optimisation',
+      alternateNames: [
+        'AI SEO',
+        'Answer Engine Optimisation (AEO)',
+        'AI Search Optimisation',
+        'AI Visibility Optimisation',
+        'LLM Optimisation (LLMO)',
+      ],
     },
   },
 

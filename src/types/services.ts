@@ -100,6 +100,16 @@ export interface ServicePageData {
     rightLabel: string;
     rows: ServiceComparisonRow[];
   };
+  // Second table in the same shape as `comparison`: one row per alternative
+  // name for the service (dimension), what people mean by it (left) and what
+  // we deliver for it (right).
+  terminology?: {
+    heading: string;
+    intro?: string;
+    leftLabel: string;
+    rightLabel: string;
+    rows: ServiceComparisonRow[];
+  };
   glossary?: {
     heading: string;
     intro?: string;
@@ -109,5 +119,7 @@ export interface ServicePageData {
     serviceName: string;
     serviceDescription: string;
     serviceType: string;
+    // Other names the service is searched for; emitted as schema.org alternateName.
+    alternateNames?: string[];
   };
 }

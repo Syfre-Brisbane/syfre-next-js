@@ -34,6 +34,7 @@ export default async function ServicePageLayout({ service, children }: ServicePa
         serviceName={service.jsonLd.serviceName}
         serviceDescription={service.jsonLd.serviceDescription}
         serviceType={service.jsonLd.serviceType}
+        alternateNames={service.jsonLd.alternateNames}
         slug={service.slug}
         url={`https://syfre.ai/services/${service.slug}`}
       />
@@ -65,6 +66,15 @@ export default async function ServicePageLayout({ service, children }: ServicePa
             leftLabel={service.comparison.leftLabel}
             rightLabel={service.comparison.rightLabel}
             rows={service.comparison.rows}
+          />
+        )}
+        {service.terminology && (
+          <ServiceComparison
+            heading={service.terminology.heading}
+            intro={service.terminology.intro}
+            leftLabel={service.terminology.leftLabel}
+            rightLabel={service.terminology.rightLabel}
+            rows={service.terminology.rows}
           />
         )}
         <ServiceClients />

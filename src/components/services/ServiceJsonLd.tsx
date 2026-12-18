@@ -2,11 +2,12 @@ interface ServiceJsonLdProps {
   serviceName: string;
   serviceDescription: string;
   serviceType: string;
+  alternateNames?: string[];
   slug: string;
   url: string;
 }
 
-export default function ServiceJsonLd({ serviceName, serviceDescription, serviceType, slug, url }: ServiceJsonLdProps) {
+export default function ServiceJsonLd({ serviceName, serviceDescription, serviceType, alternateNames, slug, url }: ServiceJsonLdProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -14,6 +15,7 @@ export default function ServiceJsonLd({ serviceName, serviceDescription, service
         '@type': 'Service',
         '@id': `${url}#service`,
         name: serviceName,
+        ...(alternateNames?.length ? { alternateName: alternateNames } : {}),
         description: serviceDescription,
         serviceType: serviceType,
         url: url,
