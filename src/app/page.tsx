@@ -42,7 +42,9 @@ const homepageJsonLd = {
   isPartOf: { '@id': 'https://syfre.ai/#website' },
   about: { '@id': 'https://syfre.ai/#organization' },
   mainEntity: {
-    '@type': 'ProfessionalService',
+    // Plain Organization: the full business node (with the address Google
+    // requires of a LocalBusiness subtype) is declared in the root layout.
+    '@type': 'Organization',
     '@id': 'https://syfre.ai/#organization',
     name: 'Syfre AI Solutions',
     hasOfferCatalog: {

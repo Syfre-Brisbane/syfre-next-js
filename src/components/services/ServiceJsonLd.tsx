@@ -30,7 +30,10 @@ export default function ServiceJsonLd({ serviceName, serviceDescription, service
       {
         // Extends the sitewide #organization entity declared in the root
         // layout; same @id so the nodes merge rather than duplicating.
-        '@type': 'ProfessionalService',
+        // Typed as plain Organization: a LocalBusiness subtype here would need
+        // its own address to pass Google's rich results validation. The full
+        // business node, with address, lives in the root layout.
+        '@type': 'Organization',
         '@id': 'https://syfre.ai/#organization',
         name: 'Syfre AI Solutions',
         url: 'https://syfre.ai',

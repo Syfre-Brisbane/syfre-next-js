@@ -102,7 +102,7 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@graph': [
                 {
-                  '@type': ['LocalBusiness', 'Organization'],
+                  '@type': ['LocalBusiness', 'ProfessionalService', 'Organization'],
                   '@id': 'https://syfre.ai/#organization',
                   name: 'Syfre AI Solutions',
                   url: 'https://syfre.ai',
