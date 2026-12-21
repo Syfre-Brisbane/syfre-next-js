@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /_next/static/
 
 Sitemap: https://syfre.ai/sitemap.xml
