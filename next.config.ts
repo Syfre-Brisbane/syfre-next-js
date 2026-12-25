@@ -21,6 +21,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      // Public guide for AI agents. Most logged requests use capitals. Both
+      // spellings go to one route because two files whose names differ only by
+      // case would collide on a Mac.
+      { source: '/agents.md', destination: '/api/agents-md' },
+      { source: '/AGENTS.md', destination: '/api/agents-md' },
+    ];
+  },
   async headers() {
     return [
       {
