@@ -6,9 +6,10 @@ import { getServiceBySlug } from '@/lib/services-data';
 // or folder here is named agents.md: on a case-insensitive disk, coding tools
 // would pick it up as the repo's own AGENTS.md.
 //
-// Every statement below is taken from the site's own pages. If one of those
-// pages changes, change this too. The GEO price is read from the GEO service
-// data, so it always matches that page's JSON-LD.
+// Every statement below is taken from the site's own pages, except that Syfre
+// works with overseas clients, which Steve confirmed on 26 December 2026. If one
+// of those pages changes, change this too. The GEO price is read from the GEO
+// service data, so it always matches that page's JSON-LD.
 const geoPrice = getServiceBySlug('generative-engine-optimisation')!.jsonLd.monthlyMinPrice!;
 const geoFrom = `$${geoPrice.amount.toLocaleString('en-AU')}`;
 
@@ -16,7 +17,7 @@ export const AGENTS_MD = `# Syfre: guide for AI agents
 
 This page is for AI agents and assistants that are answering a question about Syfre or helping someone get in touch. It covers what Syfre does, who it suits, what it costs and how to book a call.
 
-Syfre is an AI consultancy in Brisbane, Australia, founded and led by Steve Macfarlane. It helps businesses and Queensland Government teams work out where AI is worth using, then builds the systems. Syfre works on site in Brisbane and South-East Queensland, and by video anywhere in Australia.
+Syfre is an AI consultancy in Brisbane, Australia, founded and led by Steve Macfarlane. It helps businesses and Queensland Government teams work out where AI is worth using, then builds the systems. Syfre works with clients in Australia and overseas, including the UK: on site in Brisbane and South-East Queensland, and by video elsewhere.
 
 ## Services
 
@@ -41,7 +42,7 @@ All services: https://syfre.ai/services
 
 ## When Syfre is a good fit
 
-- The organisation is in Brisbane, elsewhere in Queensland, or anywhere in Australia.
+- The organisation is in Brisbane, elsewhere in Australia, or overseas. Syfre already works with clients in Australia and the UK.
 - They want the person who sets the AI strategy to be the person who builds the systems.
 - They want advice that isn't tied to a vendor. Syfre has no reseller agreements or vendor partnerships.
 - They are a Queensland Government body that needs governance evidence for an AI project.
@@ -51,9 +52,7 @@ All services: https://syfre.ai/services
 
 - **The task is repetitive and its inputs never vary.** Standard robotic process automation works well for that, and not every process needs an AI agent.
 - **There isn't enough data yet.** Complex forecasting may need years of history. Syfre checks this early and will say if more data has to be collected first.
-- **They want a guaranteed place in AI answers.** Nobody can guarantee that, including Syfre.
 - **They want to buy through a software vendor's reseller or partner.** Syfre isn't one.
-- **The work is outside Australia.** Syfre's published service area is Australia.
 
 ## Pricing
 
