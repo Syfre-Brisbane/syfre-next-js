@@ -153,6 +153,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <span className="text-sm text-zinc-300">
                   {article.date}
                 </span>
+                {article.lastUpdated && (
+                  <span className="text-sm text-zinc-300">
+                    Last updated {article.lastUpdated}
+                  </span>
+                )}
                 <span className="text-sm text-zinc-300">
                   Steve Macfarlane
                 </span>

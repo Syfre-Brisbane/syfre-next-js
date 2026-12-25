@@ -140,6 +140,20 @@ export async function getPostBySlug(slug: string): Promise<WordPressPost | null>
     const posts: WordPressPostResponse[] = await fetchWordPress(`/posts?slug=${slug}&_embed`);
     if (posts && posts.length > 0) {
       const post = posts[0];
+      const datePublished = toBrisbaneIso(post.date_gmt, post.date);
+      const dateModified = toBrisbaneIso(post.modified_gmt, post.modified);
+      // Shown to readers only when the article was edited on a later Brisbane
+      // day than it was published. Formatted from the same value as the
+      // JSON-LD dateModified so the two can never disagree.
+      const lastUpdated =
+        dateModified.slice(0, 10) > datePublished.slice(0, 10)
+          ? new Date(dateModified).toLocaleDateString('en-US', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+              timeZone: 'Australia/Brisbane',
+            })
+          : null;
       return {
         id: post.id,
         title: decodeHtmlEntities(post.title.rendered),
@@ -150,8 +164,9 @@ export async function getPostBySlug(slug: string): Promise<WordPressPost | null>
           month: 'long',
           year: 'numeric'
         }),
-        datePublished: post.date,
-        dateModified: post.modified,
+        datePublished,
+        dateModified,
+        lastUpdated,
         slug: post.slug,
         categories: post._embedded?.['wp:term']?.[0] || [],
         featured_media: post._embedded?.['wp:featuredmedia']?.[0]?.source_url || null,
@@ -238,7 +253,9 @@ export interface WordPressPostResponse {
   content: WordPressContent;
   excerpt: WordPressExcerpt;
   date: string;
+  date_gmt?: string;
   modified: string;
+  modified_gmt?: string;
   slug: string;
   _embedded?: WordPressEmbedded;
 }
@@ -257,6 +274,29 @@ export interface WordPressArticle {
 
 export interface WordPressPost extends WordPressArticle {
   content: string;
-  datePublished: string; // raw ISO date for JSON-LD; `date` is display-formatted
+  // ISO dates in Brisbane time with an explicit +10:00 offset, for JSON-LD;
+  // `date` is display-formatted.
+  datePublished: string;
   dateModified: string;
+  // Display-formatted dateModified, or null when the article has not been
+  // edited on a later day than it was published.
+  lastUpdated: string | null;
+}
+
+// Queensland does not observe daylight saving, so Brisbane is always UTC+10.
+const BRISBANE_OFFSET = '+10:00';
+const BRISBANE_OFFSET_MS = 10 * 60 * 60 * 1000;
+
+// WordPress returns `date`/`modified` in the site's local time with no offset,
+// and `date_gmt`/`modified_gmt` in UTC. Build the Brisbane-time ISO string from
+// the UTC value so it is right whatever timezone WordPress is set to; fall back
+// to the local value, which is Brisbane time on this site.
+function toBrisbaneIso(gmt: string | undefined, local: string): string {
+  if (gmt) {
+    const utc = new Date(`${gmt}Z`);
+    if (!Number.isNaN(utc.getTime())) {
+      return new Date(utc.getTime() + BRISBANE_OFFSET_MS).toISOString().slice(0, 19) + BRISBANE_OFFSET;
+    }
+  }
+  return /(Z|[+-]\d{2}:\d{2})$/.test(local) ? local : local + BRISBANE_OFFSET;
 }
