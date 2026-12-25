@@ -121,5 +121,7 @@ export interface ServicePageData {
     serviceType: string;
     // Other names the service is searched for; emitted as schema.org alternateName.
     alternateNames?: string[];
+    // "From" price per month; emitted as an Offer on the Service node.
+    monthlyMinPrice?: { amount: number; currency: string; taxIncluded: boolean };
   };
 }

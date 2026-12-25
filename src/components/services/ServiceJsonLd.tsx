@@ -3,11 +3,12 @@ interface ServiceJsonLdProps {
   serviceDescription: string;
   serviceType: string;
   alternateNames?: string[];
+  monthlyMinPrice?: { amount: number; currency: string; taxIncluded: boolean };
   slug: string;
   url: string;
 }
 
-export default function ServiceJsonLd({ serviceName, serviceDescription, serviceType, alternateNames, slug, url }: ServiceJsonLdProps) {
+export default function ServiceJsonLd({ serviceName, serviceDescription, serviceType, alternateNames, monthlyMinPrice, slug, url }: ServiceJsonLdProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -26,6 +27,24 @@ export default function ServiceJsonLd({ serviceName, serviceDescription, service
           { '@type': 'Country', name: 'Australia' },
         ],
         mainEntityOfPage: { '@id': `${url}#webpage` },
+        // A starting ("from") price per month, so it is a minPrice on a
+        // UnitPriceSpecification, not a fixed Offer price.
+        ...(monthlyMinPrice
+          ? {
+              offers: {
+                '@type': 'Offer',
+                url: url,
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  minPrice: monthlyMinPrice.amount,
+                  priceCurrency: monthlyMinPrice.currency,
+                  valueAddedTaxIncluded: monthlyMinPrice.taxIncluded,
+                  unitCode: 'MON',
+                  unitText: 'month',
+                },
+              },
+            }
+          : {}),
       },
       {
         // Extends the sitewide #organization entity declared in the root

@@ -35,6 +35,7 @@ export default async function ServicePageLayout({ service, children }: ServicePa
         serviceDescription={service.jsonLd.serviceDescription}
         serviceType={service.jsonLd.serviceType}
         alternateNames={service.jsonLd.alternateNames}
+        monthlyMinPrice={service.jsonLd.monthlyMinPrice}
         slug={service.slug}
         url={`https://syfre.ai/services/${service.slug}`}
       />

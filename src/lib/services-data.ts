@@ -301,7 +301,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         question: 'How much does GEO cost in Australia?',
-        answer: 'GEO in Australia is typically delivered as a monthly programme rather than a one-off project, because AI visibility has to be built and maintained as models update. Cost depends on the size of your website, the competitiveness of your category, and whether you need audit and strategy only or full implementation. We scope each engagement after an initial AI visibility audit so you only pay for the work that will move your citations.',
+        answer: 'Syfre\'s GEO programme starts from $1,750 a month plus GST. The final price depends on the size of your website, how competitive your category is, and whether you need strategy only or full implementation. GEO in Australia is typically delivered as a monthly programme rather than a one-off project, because AI visibility has to be built and maintained as models update. We scope each engagement after an initial AI visibility audit so you only pay for the work that will move your citations.',
       },
     ],
     relatedServices: ['ai-strategy-consulting', 'ai-automation', 'agentic-ai-solutions'],
@@ -471,6 +471,9 @@ export const services: Record<string, ServicePageData> = {
         'AI Visibility Optimisation',
         'LLM Optimisation (LLMO)',
       ],
+      // Monthly starting price, AUD, excluding GST. Keep in step with the
+      // "How much does GEO cost in Australia?" FAQ answer above.
+      monthlyMinPrice: { amount: 1750, currency: 'AUD', taxIncluded: false },
     },
   },
 
